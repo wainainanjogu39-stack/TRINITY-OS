@@ -12,7 +12,7 @@
 A subsystem with no owner is not to be described as production-ready.
 
 ## Review and merging
-- Every change to `main` goes through a pull request with passing `test` check. Outside pull requests also need the CLA (not yet active).
+- Every change to `main` goes through a pull request with passing `test` check.
 - One maintainer reviews; changes to security, updates, the installer or the kernel also need the founder's approval.
 - Maintainers aim to respond within 14 days. Squash merge by default.
 - While there is only one maintainer, the founder may merge their own pull requests after CI passes.

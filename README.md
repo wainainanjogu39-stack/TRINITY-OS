@@ -3,7 +3,7 @@
 > **Experimental / Development Preview. Not production-ready.** Some components are incomplete or not validated on real
 > hardware. The native kernel has booted in QEMU only, and the installer and ISO have not been validated on real hardware.
 > Contributions, reviews, testing and documentation improvements are welcome; read the project status and
-> [contribution policy](CONTRIBUTING.md) first. Outside pull requests are **not merged yet**.
+> [contribution policy](CONTRIBUTING.md) first.
 
 **Founded by John Njuguna Wainaina**, founder and system developer. See FOUNDER.md.
 
@@ -12,7 +12,7 @@ A Linux-based desktop operating system. **TRINITY Core** (services, security, st
 
 ## Project status
 Experimental. Not production-ready, not independently reviewed. Feature states: docs/FEATURES.json and docs/STATUS.md.
-The native kernel has booted in QEMU only, not on hardware. Licence: GPL-3.0-only (see LICENSE); paid support and other options in COMMERCIAL.md. Contact: wainainanjogu39@gmail.com. No screenshots yet.
+The native kernel has booted in QEMU only, not on hardware. Licence: GPL-3.0-only (see LICENSE); paid support and custom work in COMMERCIAL.md. Contact: wainainanjogu39@gmail.com. No screenshots yet.
 Targets: Debian/Ubuntu x86-64 (desktop edition), Windows (desktop preview, untested), BIOS x86-64 VM (native kernel, QEMU only).
 
 Project: CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · GOVERNANCE.md · docs/ROADMAP.md ·

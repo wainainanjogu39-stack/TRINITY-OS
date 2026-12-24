@@ -17,9 +17,9 @@ Match the surrounding style (no formatter is enforced yet). Add a test with each
 
 ## Disclosure and rights
 State any third-party code (source and licence) and any material AI assistance. You must review and
-understand what you submit. The project is GPL-3.0-only. To keep commercial licensing possible, outside
-contributions will need the agreement in CLA.md. It is still a draft, so **outside pull requests are not
-merged yet**. See CLA.md for how signing will work. Questions: wainainanjogu39@gmail.com.
+understand what you submit. The project is GPL-3.0-only. You keep the copyright in your contribution,
+and by submitting it you agree to license it under GPL-3.0-only. Submit only work you have the right to
+license this way, including any permission needed from your employer. No separate agreement is required. Questions: wainainanjogu39@gmail.com.
 
 ## Labels
 `needs-triage` new · `good first issue` small and well defined · `help wanted` · `security` hardening only (report vulnerabilities privately).

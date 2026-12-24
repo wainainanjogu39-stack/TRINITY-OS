@@ -7,7 +7,7 @@
 ## Draft notes: v1.0.0-alpha.1 (not released)
 - **New:** contributor documentation; repository policies.
 - **Fixed:** duplicate `visible` import in `desktop/js/shell.js` that stopped the desktop loading.
-- **Known limitations:** native kernel booted in QEMU only; installer, ISO and Windows preview unverified; CI not yet run on GitHub; CLA is a draft.
+- **Known limitations:** native kernel booted in QEMU only; installer, ISO and Windows preview unverified; CI not yet run on GitHub.
 - **Tests (local, 2026-12-22):** ci_checks, run_all (7 suites), sanitiser and UI tests passed; native kernel builds. No boot test.
 
 - **Fixed:** native kernel read unmapped page 0 during startup (found by code review; boot not yet verified).

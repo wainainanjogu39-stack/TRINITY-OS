@@ -3,7 +3,7 @@
 **Tests run** (command and result)
 
 - [ ] No secrets or private data
-- [ ] Outside contributors: I have agreed to CLA.md (not mergeable while it is a draft)
+- [ ] I have the right to submit this work, and I license it under GPL-3.0-only
 - [ ] Third-party code is disclosed, with its source and licence
 - [ ] AI assistance is disclosed, and I have reviewed the code myself
 - [ ] Docs and feature status are updated; no unverified claims

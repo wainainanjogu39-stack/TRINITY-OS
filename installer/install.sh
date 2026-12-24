@@ -12,7 +12,7 @@ while [ $# -gt 0 ]; do case "$1" in
 say() { printf '\033[36m[TRINITY]\033[0m %s\n' "$*"; }
 STAGED=0; [ -n "$ROOT" ] && STAGED=1
 if [ $STAGED = 0 ] && [ "$(id -u)" != 0 ]; then say "Needs root - re-running with sudo"; exec sudo -E "$0" "$@"; fi
-R="$ROOT"; mkdir -p "$R"
+R="$ROOT"; mkdir -p "$R/"
 VERSION=$(python3 -c "import json,sys;print(json.load(open('$SRC/VERSION.json'))['version'])" 2>/dev/null || grep -o '"[0-9][^"]*"' "$SRC/core/trinity_core/util.py" | head -1 | tr -d '"')
 say "Installing TRINITY OS $VERSION to $R$PREFIX"
 

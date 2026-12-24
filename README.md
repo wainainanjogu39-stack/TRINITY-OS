@@ -1,5 +1,7 @@
 # TRINITY OS 1.0 "Aurora" — Explore • Create • Achieve
 
+[Watch the 76-second tour](docs/media/trinity-os-tour.mp4)
+
 > **Experimental / Development Preview. Not production-ready.** Some components are incomplete or not validated on real
 > hardware. The native kernel has booted in QEMU only, and the installer and ISO have not been validated on real hardware.
 > Contributions, reviews, testing and documentation improvements are welcome; read the project status and

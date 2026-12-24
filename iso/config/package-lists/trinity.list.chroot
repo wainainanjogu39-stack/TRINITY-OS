@@ -1,0 +1,10 @@
+linux-image-amd64
+firmware-linux firmware-misc-nonfree firmware-iwlwifi firmware-realtek firmware-atheros
+python3 python3-cryptography python3-pypdf curl ca-certificates sudo
+cage xwayland chromium network-manager pipewire pipewire-pulse wireplumber brightnessctl pciutils usbutils
+nftables fonts-inter fonts-noto-core fonts-noto-color-emoji pavucontrol
+plymouth plymouth-themes live-boot live-config systemd-sysv
+bubblewrap
+unattended-upgrades systemd-timesyncd
+libpam-systemd dbus-user-session polkitd libgl1-mesa-dri
+cryptsetup cryptsetup-initramfs lvm2

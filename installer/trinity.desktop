@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=TRINITY Desktop
+Comment=Explore • Create • Achieve
+Exec=trinity desktop
+Icon=trinity
+Categories=System;

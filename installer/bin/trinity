@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# TRINITY OS command line.  trinity {start|stop|restart|status|url|desktop|lan|install-engine|doctor|version|update}
+set -u
+INSTALL="${TRINITY_INSTALL_DIR:-/opt/trinity}"
+CUR="$INSTALL/current"; [ -d "$CUR" ] || CUR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+PORT="${TRINITY_PORT:-7777}"; HOME_DIR="${TRINITY_HOME:-$HOME/.trinity}"
+ping() { python3 - "$PORT" <<'PY'
+import sys,urllib.request
+try: urllib.request.urlopen(f"http://127.0.0.1:{sys.argv[1]}/api/ping",timeout=2); sys.exit(0)
+except Exception: sys.exit(1)
+PY
+}
+url() { local t=""; [ -r "$HOME_DIR/session.token" ] && t="?t=$(cat "$HOME_DIR/session.token")"; echo "http://127.0.0.1:$PORT/$t"; }
+browser() { for b in chromium chromium-browser google-chrome brave-browser firefox; do command -v $b >/dev/null 2>&1 && { echo $b; return; }; done; return 1; }
+case "${1:-help}" in
+  serve) exec env PYTHONPATH="$CUR/core" python3 -m trinity_core "${@:2}";;
+  start) systemctl start trinity-core 2>/dev/null || { nohup env PYTHONPATH="$CUR/core" python3 -m trinity_core >"$HOME_DIR/core.log" 2>&1 & echo started; };;
+  stop) systemctl stop trinity-core 2>/dev/null || pkill -f "trinity_core" ;;
+  restart) systemctl restart trinity-core;;
+  status) if ping; then echo "TRINITY Core: running ($(url | sed 's/?t=.*//'))"; else echo "TRINITY Core: not running"; exit 1; fi;;
+  url) url;;
+  desktop) ping || "$0" start; for i in $(seq 1 40); do ping && break; sleep 0.25; done
+           b=$(browser) || { echo "No browser found. Run: trinity install-engine"; echo "Open: $(url)"; exit 1; }
+           case $b in firefox) exec $b --kiosk "$(url)";; *) exec $b --app="$(url)" --user-data-dir="$HOME_DIR/browser" --no-first-run --disable-features=Translate;; esac;;
+  lan) case "${2:-}" in on) sudo sed -i '/^TRINITY_LAN=/d' /etc/trinity/trinity.env; echo TRINITY_LAN=1 | sudo tee -a /etc/trinity/trinity.env >/dev/null; sudo systemctl restart trinity-core; echo "LAN features on (device discovery, Continuity, share links)";; off) sudo sed -i '/^TRINITY_LAN=/d' /etc/trinity/trinity.env; sudo systemctl restart trinity-core; echo off;; *) echo "usage: trinity lan on|off";; esac;;
+  install-engine) shift; what="${1:-browser}"; case $what in browser) sudo apt-get install -y chromium || sudo apt-get install -y chromium-browser;; game) sudo apt-get install -y wine64 steam-installer 2>/dev/null || echo "Install Wine/Steam from your Store";; *) echo "engines: browser, game";; esac;;
+  doctor) echo "version: $(cat "$CUR/VERSION.json" 2>/dev/null | python3 -c 'import sys,json;print(json.load(sys.stdin)["version"])' 2>/dev/null)"; echo "python: $(python3 -V)"; python3 -c 'import cryptography;print("cryptography ok")' 2>&1|tail -1; python3 -c 'import pypdf;print("pypdf ok")' 2>&1|tail -1; echo "browser: $(browser || echo none)"; ping && echo "core: up" || echo "core: down";;
+  version) cat "$CUR/VERSION.json";;
+  update) curl -fsS -X POST -H "X-Trinity-Token: $(cat "$HOME_DIR/session.token")" -H 'Content-Type: application/json' -d '{}' "http://127.0.0.1:$PORT/api/update/apply";;
+  *) sed -n 2p "$0";;
+esac

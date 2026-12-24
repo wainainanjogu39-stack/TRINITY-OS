@@ -1,0 +1,15 @@
+{
+ "id": "journal",
+ "name": "Journal",
+ "icon": "\ud83d\udcd3",
+ "version": "1.0.0",
+ "publisher": "TRINITY",
+ "description": "Private daily journal saved in the app's own folder",
+ "category": "Productivity",
+ "permissions": [
+  "files.read",
+  "files.write"
+ ],
+ "entry": "index.html",
+ "rating": 4.6
+}

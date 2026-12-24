@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#0e1b2e;color:#e8f4ff;font:14px system-ui;display:grid;place-items:center;height:100vh}canvas{background:#08111f;border-radius:8px}</style>
+<div><canvas id=c width=320 height=320></canvas><div id=s style="text-align:center;margin-top:6px">Arrow keys · Best: <span id=b>0</span></div></div>
+<script>const x=c.getContext("2d");let sn,dr,f,sc,t,best=0;trinity.storage.get("best").then(v=>{best=v||0;b.textContent=best});
+function init(){sn=[[8,8]];dr=[1,0];sc=0;f=[5,5];clearInterval(t);t=setInterval(tick,110)}
+function tick(){const h=[sn[0][0]+dr[0],sn[0][1]+dr[1]];if(h[0]<0||h[1]<0||h[0]>19||h[1]>19||sn.some(p=>p[0]==h[0]&&p[1]==h[1])){if(sc>best){best=sc;b.textContent=best;trinity.storage.set("best",best)}return init()}
+sn.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;f=[Math.floor(Math.random()*20),Math.floor(Math.random()*20)]}else sn.pop();
+x.clearRect(0,0,320,320);x.fillStyle="#c9a24a";x.fillRect(f[0]*16,f[1]*16,14,14);x.fillStyle="#2ee6d6";sn.forEach(p=>x.fillRect(p[0]*16,p[1]*16,14,14))}
+onkeydown=e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m&&(m[0]!=-dr[0]||m[1]!=-dr[1])){dr=m;e.preventDefault()}};init()</script>

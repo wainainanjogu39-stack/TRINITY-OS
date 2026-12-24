@@ -1,0 +1,16 @@
+[Unit]
+Description=TRINITY Core services
+After=network.target
+[Service]
+EnvironmentFile=-/etc/trinity/trinity.env
+User=@USER@
+Environment=PYTHONPATH=@INSTALL@/current/core TRINITY_INSTALL_DIR=@INSTALL@
+ExecStart=/usr/bin/python3 -m trinity_core
+Restart=always
+RestartSec=1
+SuccessExitStatus=75
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

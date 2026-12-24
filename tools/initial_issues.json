@@ -1,0 +1,50 @@
+[
+ {
+  "title": "[Audit] Document the exact current capabilities of Write, Grid, Stage and PDF",
+  "body": "Start from docs/OFFICE_AUDIT.md (static source reading). Verify each row in a browser and add tests."
+ },
+ {
+  "title": "[Architecture] Propose a shared TRINITY document model",
+  "body": "Cover content, metadata, comments, revisions and cross-app embedding."
+ },
+ {
+  "title": "[Good first issue] Add unit tests for existing document save/load functions",
+  "body": "Write (.twd), Grid (.tgr, CSV), Stage (.tsl) in desktop/apps/office.js."
+ },
+ {
+  "title": "[Good first issue] Improve keyboard navigation and accessibility labels",
+  "body": "Office toolbars and Grid cells."
+ },
+ {
+  "title": "[Grid] Define formula engine coverage and spreadsheet compatibility tests",
+  "body": "Include: sorting moves formulas without adjusting references."
+ },
+ {
+  "title": "[Write] Add document style and page-layout test cases",
+  "body": "Include: nothing restores the .autosave file."
+ },
+ {
+  "title": "[Stage] Add editable slide-layout templates and export tests",
+  "body": "Currently two layouts: title and content."
+ },
+ {
+  "title": "[Interop] Build a DOCX/XLSX/PPTX compatibility test corpus",
+  "body": "No DOCX/XLSX/PPTX import or export exists in the office module today."
+ },
+ {
+  "title": "[Vault] Design local-first version history and recovery",
+  "body": "Office 'Vault' is planned; it is distinct from the existing password vault."
+ },
+ {
+  "title": "[AI] Define privacy-preserving document assistant boundaries",
+  "body": "No silent upload of private documents."
+ },
+ {
+  "title": "[Security] Threat-model document imports, plugins and macro-like features",
+  "body": "Extend docs/THREAT_MODEL.md."
+ },
+ {
+  "title": "[Docs] Create contributor setup instructions for each supported development environment",
+  "body": "Linux, TRINITY, Windows."
+ }
+]

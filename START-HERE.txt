@@ -1,0 +1,7 @@
+TRINITY OS - everything in one folder
+
+Start with README.md and docs\DEVELOPMENT.md.
+Windows desktop preview: double-click TEST-ON-MY-PC.bat
+Desktop source: core\ and desktop\    Concept document and status: docs\
+
+Not yet tested: the Windows setup, kernel boot, Safe Experiment Mode.

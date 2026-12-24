@@ -1,0 +1,49 @@
+Supplied by the maintainer on 2026-12-22. Abridged as received; source revision not stated.
+Command reported (normal build):
+  qemu-system-x86_64 -drive format=raw,file=build/trinity-native.img -serial mon:stdio -display none -m 128
+
+--- self-test run ---
+[    0.00] INF TRINITY native kernel 0.2 (x86-64) booting
+[    0.00] INF memory: 126 MiB usable (32480 pages)
+[    0.00] INF kernel page tables active (W^X enforced), heap 2 MiB
+[    0.00] INF acpi: rev 0, 1 CPU(s), 1 IOAPIC(s), LAPIC at fee00000
+[    0.00] INF pci: 6 device(s)
+[    0.00] INF initramfs: 5 entries
+[    0.00] INF boot complete; entering scheduler
+[    0.01] INF process 1 '/bin/init' created (entry 8000010080, caps 13)
+init: hello from ring 3
+init: all checks passed
+[    0.07] INF process 1 '/bin/init' exited with code 0
+[    0.09] INF selftest ok: init ran in ring 3 and passed its syscall/pointer checks
+[    0.09] INF process 2 '/bin/crash' created (entry 8000010000, caps 10)
+[    0.09] AUD DENY pid=2 op=write needs cap 0x1 (has 0x10)
+[    0.09] WRN user fault #PF page fault at rip=8000010026 err=6 cr2=0
+[    0.09] WRN process 2 '/bin/crash' killed (reason 0xe)
+[    0.09] INF process 2 '/bin/crash' exited with code 270
+[    0.11] INF selftest ok: NULL dereference killed only the process (#PF)
+[    0.11] INF process 3 '/bin/init' created (entry 8000010080, caps 10)
+[    0.11] AUD DENY pid=3 op=write needs cap 0x1 (has 0x10)
+... (multiple capability denials)
+[    0.16] INF process 3 '/bin/init' exited with code 2
+[    0.17] INF selftest ok: init without CAP_CONSOLE is denied (-EPERM) and reports failure
+[    0.17] INF selftest ok: capability denial was audited
+[    0.37] INF selftest ok: kernel heap consistent
+[    0.37] INF selftest ok: no physical pages leaked by process create/exit
+[    0.37] INF selftest ok: no heap leaked by process create/exit
+TRINITY-SELFTEST: PASS
+QEMU SELFTEST PASS
+
+--- normal run ---
+[    0.00] INF TRINITY native kernel 0.2 (x86-64) booting
+[    0.00] INF memory: 126 MiB usable (32480 pages)
+[    0.00] INF kernel page tables active (W^X enforced), heap 2 MiB
+[    0.00] INF acpi: rev 0, 1 CPU(s), 1 IOAPIC(s), LAPIC at fee00000
+[    0.00] INF pci: 6 device(s)
+[    0.00] INF initramfs: 5 entries
+[    0.00] INF process 1 'init' created (entry 8000010080, caps 13)
+[    0.00] INF boot complete; entering scheduler
+init: hello from ring 3
+
+TRINITY Native Kernel shell. Type help.
+> init: all checks passed
+[    0.07] INF process 1 'init' exited with code 0

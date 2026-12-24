@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc make binutils python3-cryptography python3-pypdf bubblewrap
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: /usr/bin/python3 tools/ci_checks.py
+      - run: /usr/bin/python3 tests/run_all.py test-report.txt
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: node tests/test_sanitize.js && node tests/test_ui.js && node tests/test_office.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-report.txt
+  kernel-boot:
+    # The native kernel has never booted. A red result here is real information, not noise.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 gcc make binutils
+      - run: cd native/kernel && make qemu-test

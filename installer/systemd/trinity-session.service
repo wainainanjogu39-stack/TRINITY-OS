@@ -1,0 +1,24 @@
+[Unit]
+Description=TRINITY desktop session
+After=systemd-user-sessions.service trinity-core.service plymouth-quit-wait.service
+Wants=trinity-core.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+[Service]
+User=@USER@
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+Environment=TRINITY_INSTALL_DIR=@INSTALL@
+ExecStart=@INSTALL@/current/bin/trinity-session
+Restart=always
+RestartSec=2
+[Install]
+WantedBy=graphical.target
+Alias=display-manager.service

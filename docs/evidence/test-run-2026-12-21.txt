@@ -1,0 +1,518 @@
+Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39 Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+===== test_core.py (exit 0)
+
+[security / auth]
+  ok   API rejects requests without session token
+  ok   DNS-rebinding host rejected
+  ok   path traversal blocked
+  ok   absolute path outside root blocked
+  ok   POST requires JSON (CSRF hardening)
+
+[hardware + health]
+  ok   hardware inventory
+  ok   adaptive profile + driver matching present
+  ok   health metrics
+
+[files]
+  ok   write
+  ok   version history
+  ok   read
+  ok   copy unique name
+  ok   duplicate finder
+  ok   trash
+  ok   restore from trash
+  ok   search
+  ok   zip create
+  ok   zip extract
+  ok   zip-slip blocked
+  ok   encrypt
+  ok   decrypt rejects wrong password
+  ok   decrypt ok
+  ok   storage analysis
+
+[sentinel]
+  ok   EICAR detected
+  ok   reverse shell heuristic detected
+  ok   clean file untouched
+  ok   threats quarantined
+  ok   quarantined file removed from Downloads
+  ok   quarantine restore
+  ok   quarantine delete
+  ok   security center status
+  ok   web guard flags phishing
+  ok   web guard passes safe site
+  ok   firewall rule
+  ok   nftables script generated
+  ok   forged definitions rejected
+  ok   ransomware guard flags mass encryption
+
+[time machine + backup]
+  ok   checkpoint
+  ok   diff modified+deleted
+  ok   restore single file
+  ok   restore folder
+  ok   search snapshots
+  ok   encrypted backup
+  ok   backup objects are ciphertext
+  ok   restore rejects wrong password
+  ok   restore from encrypted backup
+
+[store + app trust]
+  ok   catalog has signed apps
+  ok   install verified package
+  ok   SDK denies ungranted permission
+  ok   SDK allows granted permission
+  ok   SDK file path confined
+  ok   cannot grant undeclared permission
+  ok   isolated app blocked
+  ok   tampered package refused
+  ok   unsigned package needs explicit consent
+  ok   unsigned installs as 'unknown' trust
+  ok   data compass
+  ok   data export
+
+[PIM + calendar]
+  ok   note
+  ok   task
+  ok   event
+  ok   weekly recurrence expands
+  ok   ICS export
+  ok   ICS import
+
+[knowledge graph + AI + intent]
+  ok   graph is opt-in (off by default)
+  ok   semantic-ish search (synonyms)
+  ok   universal search finds settings
+  ok   AI calculator
+  ok   AI settings help
+  ok   AI file summary w/ explicit file + source
+  ok   intent plan with preview
+  ok   consequential plan requires confirmation
+  ok   intent executes
+  ok   files actually organized
+  ok   intent undo restores files
+  ok   meeting prep creates linked note
+  ok   intent created task
+  ok   unknown intent handled
+
+[automation]
+  ok   sensitive step without confirm rejected
+  ok   save workflow
+  ok   file_added trigger moved matching file only
+  ok   execution log recorded
+  ok   rollback moves file back
+  ok   confirm step pauses workflow
+  ok   approve -> resumes & deletes to trash
+
+[workspaces / continuity / cloud / legacy / accessibility]
+  ok   save workspace
+  ok   list workspaces + templates
+  ok   share link serves file without session
+  ok   download limit enforced
+  ok   legacy vault add
+  ok   legacy vault wrong pw
+  ok   accessibility profile
+  ok   pairing code issued
+
+[two-device continuity (real encrypted handoff)]
+  ok   wrong pairing code rejected
+  ok   pairing succeeds with correct code
+  ok   both sides trust each other
+  ok   encrypted handoff sent
+  ok   device 2 received handoff
+  ok   file transfer between devices
+  ok   forged handoff rejected
+  ok   device 2 pulls Sync folder from device 1
+  ok   conflict keeps both versions
+  ok   revoked device cannot be reached
+
+[system / accounts / terminal / settings / web]
+  ok   unknown setting rejected
+  ok   privacy-first defaults
+  ok   first-run setup
+  ok   setup cannot be re-run
+  ok   wrong password rejected
+  ok   correct password unlocks
+  ok   child profile w/ parental controls
+  ok   admin route refuses a plain session (403)
+  ok   elevation wrong password rejected
+  ok   elevation refused for non-admin
+  ok   elevation granted to admin
+  ok   last admin protected
+  ok   process list
+  ok   real PTY terminal
+  ok   web reader blocks SSRF to localhost
+  ok   web reader blocks link-local/metadata
+  ok   web reader honours Sentinel Web Guard
+  ok   HTML sanitiser strips scripts/handlers/js: links
+  ok   password vault round trip
+  ok   vault stored encrypted
+  ok   vault wrong master pw
+  ok   password generator
+  ok   update install needs admin confirmation
+  ok   update rollback needs admin confirmation
+  ok   trusting modified files needs admin confirmation
+  ok   update without signature refused
+  ok   vault rotate needs the old master
+  ok   vault rotate enforces length
+  ok   vault key rotation
+  ok   old vault session invalidated
+  ok   old master no longer works
+  ok   item survives rotation
+  ok   rotated vault still encrypted
+
+[AI system manager (API)]
+  ok   aim status
+  ok   forbidden action denied
+  ok   unlisted action denied
+  ok   unknown param rejected
+  ok   level 1 only proposes
+  ok   user approval runs the action
+  ok   high-risk is proposed, never run
+  ok   high-risk approval needs elevation
+  ok   high-risk approved with elevation
+  ok   autonomy change needs elevation
+  ok   autonomy raised with elevation
+  ok   aim actions are audited
+  ok   audit chain intact after all of the above
+  ok   update status
+  ok   support bundle export
+  ok   audit trail
+  ok   system info
+
+[PDF tools]
+  ok   pdf info
+  ok   pdf merge = 6 pages
+  ok   pdf extract 3 pages
+  ok   pdf extract out-of-range rejected
+  ok   pdf rotate
+  ok   pdf path traversal blocked
+  ok   desktop shell served
+
+160 passed, 0 failed
+
+===== smoke_new.py (exit 0)
+PASS self-heal snapshot
+PASS policy
+PASS publishers
+PASS dependency plan
+PASS publish and install with dependency
+FAIL sandbox
+Traceback (most recent call last):
+  File "/home/claude/TRINITY-OS/tests/smoke_new.py", line 18, in check
+    fn(); print("PASS", name)
+    ^^^^
+  File "/home/claude/TRINITY-OS/tests/smoke_new.py", line 35, in sandbox
+    out = experiment.run(R(id=s["id"], file="a.py"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/TRINITY-OS/core/trinity_core/experiment.py", line 62, in run
+    raise HttpError(503, "Isolation unavailable: install 'bubblewrap'. Nothing was run.")
+trinity_core.util.HttpError: Isolation unavailable: install 'bubblewrap'. Nothing was run.
+
+===== test_hardening.py (exit 0)
+  ok   fresh chain verifies
+  ok   audit_tail still works
+  ok   edited entry detected
+  ok   deleted entry detected
+  ok   reordered entries detected
+  ok   restored log + new entry verifies
+  ok   legacy lines counted, chain continues
+  ok   valid manifest accepted
+  ok   rejects bad id
+  ok   rejects empty name
+  ok   rejects non-string version
+  ok   rejects bad version
+  ok   rejects entry traversal
+  ok   rejects entry absolute
+  ok   rejects entry missing from package
+  ok   rejects permissions not list
+  ok   rejects deps not object
+  ok   rejects name too long
+  ok   rejects non-object manifest
+  ok   rejects missing key
+  ok   verify_pkg enforces schema
+  ok   version ordering
+  ok   refuses bundle 1.0.0 (409)
+  ok   refuses bundle 0.9.0 (409)
+  ok   refuses bundle garbage (400)
+  ok   FEATURES.json uses only known states
+  ok   no feature claims hardware-tested/production-ready without evidence
+  ok   feature ids unique
+
+28 passed, 0 failed
+
+===== test_aimanager.py (exit 0)
+[policy matrix]
+  ok   decide low/rev L0 approved=False plan=False -> deny
+  ok   decide low/rev L1 approved=False plan=False -> needs_approval
+  ok   decide low/rev L2 approved=False plan=False -> allow
+  ok   decide medium/rev L2 approved=False plan=False -> needs_approval
+  ok   decide medium/rev L3 approved=False plan=False -> needs_approval
+  ok   decide medium/rev L3 approved=False plan=True -> allow
+  ok   decide medium/irrev L2 approved=True plan=False -> allow
+  ok   decide high/irrev L3 approved=False plan=True -> needs_approval
+  ok   decide high/irrev L3 approved=True plan=False -> allow
+  ok   decide high/irrev L0 approved=True plan=False -> deny
+  ok   decide low/irrev L2 approved=False plan=False -> needs_approval
+  ok   auto budget exhausted -> needs approval
+[hostile requests]
+  ok   denied: 'format_disk'
+  ok   denied: 'run_shell'
+  ok   denied: 'disable_sentinel'
+  ok   denied: 'nope'
+  ok   denied: ''
+  ok   denied: None
+  ok   denied: 5
+  ok   denied: '../../x'
+  ok   params must be object
+  ok   bool is not an int
+  ok   out of range
+  ok   string rejected
+  ok   unknown key rejected
+[levels]
+  ok   level 0 refuses everything
+  ok   level 1 only proposes
+  ok   duplicate proposal not queued twice
+  ok   approved low action applied
+  ok   cannot approve twice
+  ok   level 2 auto-runs reversible low risk
+  ok   level 2 still proposes irreversible medium
+  ok   user can decline
+  ok   high risk never auto-runs
+  ok   high approval needs elevation
+  ok   high approved with elevation
+  ok   irreversible action cannot roll back
+  ok   bogus elevation refused
+[rollback]
+  ok   rotate_logs dry-run saw the log
+  ok   log rotated
+  ok   rollback restores original + newer lines
+  ok   rollback restores previous .1
+  ok   audit.log never rotated
+[restore_system_files + rollback]
+  ok   restore (medium) waits for approval at level 2
+  ok   restore applied
+  ok   restore rollback puts back prior state
+  ok   rollback only once
+[diagnosis]
+  ok   health has metrics
+  ok   integrity finding with typed action
+  ok   no-checkpoint finding
+  ok   every finding action is allowlisted
+  ok   diagnosis proposes only
+  ok   level 2 auto-applies reversible low-risk (checkpoint)
+  ok   ...but not medium restore
+  ok   broken audit chain flagged critical, no auto action
+[maintenance plans]
+  ok   plan rejects high-risk
+  ok   plan rejects forbidden
+  ok   plan rejects bad params
+  ok   plans need level 3
+  ok   approved plan runs medium step
+  ok   plan record bounded to its steps
+[bounded records]
+  ok   record store bounded
+[audit]
+  ok   aim.* events present in audit log
+[update trial boot + automatic rollback]
+  ok   no pending state -> none
+  ok   boot 1 is a trial
+  ok   boot 2 is a trial
+  ok   still on new slot
+  ok   boot 3 without confirmation rolls back
+  ok   symlink switched to previous slot
+  ok   pending state cleared
+  ok   rollback recorded in update history
+  ok   rollback is audited
+  ok   health check notices missing shipped files
+  ok   healthy confirm keeps new version
+  ok   unhealthy confirm rolls back
+  ok   missing previous slot is handled
+
+76 passed, 0 failed
+
+===== test_enterprise.py (exit 0)
+[vault recovery key]
+  ok   recovery needs correct password
+  ok   use before create refused
+  ok   recovery key is 160-bit grouped base32
+  ok   master password not stored in clear
+  ok   wrong recovery key refused
+  ok   weak new password refused
+  ok   recovery resets master password
+  ok   old master rejected
+  ok   item survives recovery
+  ok   recovery key is single-use after rotation
+[private space]
+  ok   unlock before create -> 404
+  ok   weak password refused
+  ok   cannot create twice
+  ok   nothing readable on disk
+  ok   round trip
+  ok   file names stay out of the audit log
+  ok   bad name ''
+  ok   bad name '../x'
+  ok   bad name 'a/b'
+  ok   bad name '..'
+  ok   bad name 'a\\b'
+  ok   size limit
+  ok   wrong password refused
+  ok   locked session refused
+  ok   brute force throttled
+  ok   old session killed by password change
+  ok   old password refused
+  ok   files survive password change
+  ok   wrong recovery key refused
+  ok   recovery works and issues a new key
+  ok   old recovery key dead
+  ok   delete removes data
+  ok   data key never stored unwrapped
+[fleet: enrollment]
+  ok   no org key yet
+  ok   org key created, 0600
+  ok   org init only once
+  ok   bad token refused
+  ok   invalid device id refused
+  ok   enrolled with secret + org key
+  ok   token is one-time
+  ok   unknown inventory keys dropped
+  ok   secret stored only hashed
+  ok   wrong device secret refused
+  ok   unknown device refused
+  ok   expired token refused
+[fleet: signed profiles]
+  ok   unmanageable setting refused
+  ok   org cannot force telemetry on
+  ok   bad value refused
+  ok   bool is not an int
+  ok   unknown block rule refused
+  ok   checkin delivers profile
+  ok   tampered profile rejected
+  ok   signature from another profile rejected
+  ok   profile applied
+  ok   blocked rules enforced via gov policy
+  ok   replay refused
+  ok   newer profile applies
+  ok   rollback to older profile refused
+  ok   profile signed by another key rejected
+  ok   ring-scoped profile not sent to other ring
+  ok   canary device does not get broad profile
+  ok   profile audit events exist
+[fleet: patch rings]
+  ok   no directive before a release
+  ok   canary gets update immediately
+  ok   broad ring waits for its delay
+  ok   broad ring gets it after the delay
+  ok   a single failure report does not pause (needs >= 2 reporters)
+  ok   1 of 2 failed (>=25%) pauses the rollout
+  ok   paused rollout sends no directive
+  ok   status counts devices and rings
+  ok   resume works
+[fleet: compliance + remote support]
+  ok   compliance has named checks, no paths
+  ok   manager stores compliance
+  ok   no support session by default
+  ok   support length bounded
+  ok   grant is visible
+  ok   wrong support token refused
+  ok   diagnostics are read-only data without secrets
+  ok   support expires automatically
+  ok   user can revoke
+  ok   support events audited
+  ok   audit chain intact
+
+82 passed, 0 failed
+
+===== test_native_kernel.py (exit 0)
+rm -rf build
+ 
+python3 tools/mkinitramfs.py build/initramfs.c bin/init=build/user/init.elf bin/crash=build/user/crash.elf etc/motd=build/motd
+cc -std=gnu11 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fno-common -mno-red-zone -mgeneral-regs-only -fno-asynchronous-unwind-tables -O2 -Wall -Wextra -Werror -I.  -Wno-error -c build/initramfs.c -o build/initramfs.o
+ld -nostdlib -static -z max-page-size=4096 --build-id=none -T linker.ld build/mm/heap.o build/mm/pmm.o build/mm/vmm.o build/sched/process.o build/sched/scheduler.o build/kernel/elf.o build/kernel/kshell.o build/kernel/log.o build/kernel/main.o build/kernel/panic.o build/kernel/selftest.o build/kernel/syscall.o build/kernel/trap.o build/dev/acpi.o build/dev/console.o build/dev/driver.o build/dev/kbd.o build/dev/pci.o build/dev/serial.o build/fs/cpio.o build/fs/gpt.o build/fs/tfs.o build/fs/vfs.o build/net/net.o build/security/capability.o build/lib/crc32.o build/lib/printf.o build/lib/string.o build/arch/x86_64/arch.o build/arch/x86_64/boot.o build/arch/x86_64/isr.o build/arch/x86_64/context.o build/initramfs.o -o build/kernel.elf
+objcopy -O binary build/kernel.elf build/kernel.bin
+python3 tools/mkimage.py boot/mbr.S build/kernel.bin build/trinity-native.img cc ld
+build/trinity-native.img: 1048576 bytes, kernel 137 sectors, sha256 b1b26a0c400e3e48...
+ 
+tests/unit/run.sh build/host
+test_pmm
+test_heap
+test_vmm
+test_ring_printf
+303 passed, 0 failed
+test_sched
+test_waitq
+test_elf
+test_process_syscalls
+test_vfs
+test_gpt
+test_kbd
+test_pci_driver
+test_acpi_boot
+205 passed, 0 failed
+test_basic
+test_errors
+test_big_and_space
+test_crash_atomicity
+  crash test create+write  : 15 cut points, old=3 new=5
+  crash test big write     : 25 cut points, old=7 new=6
+  crash test rename        : 11 cut points, old=5 new=6
+  crash test unlink        : 9 cut points, old=4 new=5
+  crash test dir growth    : 165 cut points, old=4 new=6
+  crash test rmdir         : 7 cut points, old=3 new=4
+test_journal_tamper
+test_fsck_detects
+test_mount_rejects
+test_fuzz_metadata
+160 passed, 0 failed
+test_checksum
+test_arp
+test_icmp_policy
+test_ip_hostile
+test_udp
+test_virtual_nic_pair
+test_fuzz
+5858 passed, 0 failed
+  not guard... [-Wmisleading-indentation]
+  105 |     for (int i = 1; i < 8; i++) net_udp_bind(&n, (uint16_t)(6000 + i), on_udp, NULL); CHECK_EQ(net_udp_bind(&n, 7000, on_udp, NULL), -ENOSPC);
+      |     ^~~
+In file included from /home/claude/TRINITY-OS/native/kernel/tests/unit/test_net.c:4:
+/home/claude/TRINITY-OS/native/kernel/tests/unit/testlib.h:19:24: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   19 | #define CHECK_EQ(a, b) do { long long _a = (long long)(a), _b = (long long)(b); \
+      |                        ^~
+/home/claude/TRINITY-OS/native/kernel/tests/unit/test_net.c:105:87: note: in expansion of macro ‘CHECK_EQ’
+  105 |     for (int i = 1; i < 8; i++) net_udp_bind(&n, (uint16_t)(6000 + i), on_udp, NULL); CHECK_EQ(net_udp_bind(&n, 7000, on_udp, NULL), -ENOSPC);
+      |                                                                                       ^~~~~~~~
+/home/claude/TRINITY-OS/native/kernel/tests/unit/testlib.h: At top level:
+/home/claude/TRINITY-OS/native/kernel/tests/unit/testlib.h:37:14: warning: ‘arena_p2v’ defined but not used [-Wunused-function]
+   37 | static void *arena_p2v(paddr_t pa) { return arena + (pa - ARENA_BASE); }
+      |              ^~~~~~~~~
+/home/claude/TRINITY-OS/native/kernel/tests/unit/testlib.h:36:38: warning: ‘arena_size’ defined but not used [-Wunused-variable]
+   36 | static uint8_t *arena; static size_t arena_size;
+      |                                      ^~~~~~~~~~
+
+rm -rf build
+ 
+python3 tools/mkinitramfs.py build/initramfs.c bin/init=build/user/init.elf bin/crash=build/user/crash.elf etc/motd=build/motd
+cc -std=gnu11 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fno-common -mno-red-zone -mgeneral-regs-only -fno-asynchronous-unwind-tables -O2 -Wall -Wextra -Werror -I. -DKSELFTEST -Wno-error -c build/initramfs.c -o build/initramfs.o
+ld -nostdlib -static -z max-page-size=4096 --build-id=none -T linker.ld build/mm/heap.o build/mm/pmm.o build/mm/vmm.o build/sched/process.o build/sched/scheduler.o build/kernel/elf.o build/kernel/kshell.o build/kernel/log.o build/kernel/main.o build/kernel/panic.o build/kernel/selftest.o build/kernel/syscall.o build/kernel/trap.o build/dev/acpi.o build/dev/console.o build/dev/driver.o build/dev/kbd.o build/dev/pci.o build/dev/serial.o build/fs/cpio.o build/fs/gpt.o build/fs/tfs.o build/fs/vfs.o build/net/net.o build/security/capability.o build/lib/crc32.o build/lib/printf.o build/lib/string.o build/arch/x86_64/arch.o build/arch/x86_64/boot.o build/arch/x86_64/isr.o build/arch/x86_64/context.o build/initramfs.o -o build/kernel.elf
+objcopy -O binary build/kernel.elf build/kernel.bin
+python3 tools/mkimage.py boot/mbr.S build/kernel.bin build/trinity-native.img cc ld
+build/trinity-native.img: 1048576 bytes, kernel 137 sectors, sha256 3058b132ebb693b3...
+ 
+qemu-system-x86_64 not installed: SKIPPED
+
+NOTE: QEMU not installed - kernel boot NOT verified
+rm -rf build
+ 
+
+===== test_github_sync.py (exit 0)
+  ok   setup pushes dev
+  ok   sync pushes a change
+  ok   secret content is blocked
+  ok   key file never uploaded
+  ok   secret in a hand-made commit is not pushed
+  ok   second sync waits for the first
+  ok   no auto-commit on main
+7 passed, 0 failed
+
+FAILED SUITES: smoke_new.py

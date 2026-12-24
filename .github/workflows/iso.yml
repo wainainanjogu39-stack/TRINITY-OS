@@ -1,0 +1,27 @@
+name: iso-boot
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev, main]
+    paths: [ 'iso/**', 'installer/**', '.github/workflows/iso.yml', 'tests/iso_boot.sh' ]
+permissions:
+  contents: read
+jobs:
+  build-and-boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ISO in Debian
+        run: >
+          docker run --rm --privileged -v "$PWD:/src" -w /src -e WORK=/tmp/iso-work debian:trixie bash -c
+          "apt-get update && apt-get install -y live-build debootstrap xorriso squashfs-tools python3 python3-cryptography && bash iso/build.sh"
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 xorriso
+      - run: sudo sh tests/iso_boot.sh dist/*.iso iso-boot.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iso-and-boot-log
+          path: |
+            dist/*.iso*
+            iso-boot.log

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#0e1b2e;color:#e8f4ff;font:16px system-ui;display:grid;place-items:center;height:100vh;text-align:center}
+#t{font-size:64px;font-variant-numeric:tabular-nums}button{margin:6px;padding:10px 18px;border:0;border-radius:8px;background:#0b6b7a;color:#fff;font-size:16px;cursor:pointer}</style>
+<div><div id=m>Focus session</div><div id=t>25:00</div><button id=go>Start</button><button id=rs>Reset</button><div id=n style="opacity:.7;margin-top:10px"></div></div>
+<script>let left=25*60,run=0,iv;const f=()=>t.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+go.onclick=()=>{if(run){clearInterval(iv);run=0;go.textContent="Start"}else{run=1;go.textContent="Pause";iv=setInterval(()=>{left--;f();if(left<=0){clearInterval(iv);run=0;go.textContent="Start";trinity.notify("Focus complete","Take a 5 minute break").then(()=>{},e=>n.textContent="Grant notification permission in Trust to get alerts");trinity.storage.get("n").then(v=>trinity.storage.set("n",(v||0)+1)).then(()=>trinity.storage.get("n")).then(v=>n.textContent="Sessions completed: "+v);left=25*60;f()}},1000)}};
+rs.onclick=()=>{clearInterval(iv);run=0;left=25*60;go.textContent="Start";f()};trinity.storage.get("n").then(v=>n.textContent=v?"Sessions completed: "+v:"")</script>

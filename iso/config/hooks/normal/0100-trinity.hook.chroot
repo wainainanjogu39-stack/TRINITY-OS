@@ -1,0 +1,15 @@
+#!/bin/bash
+# Installs TRINITY into the image. Any failure stops the build.
+set -euo pipefail
+# TRINITY runs as a locked service account with no sudo. The administrator is created by the OS installer.
+id trinity >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/trinity --shell /bin/bash --user-group trinity
+usermod -aG video,audio,input,render trinity
+passwd -l trinity >/dev/null
+cd /usr/src/trinity
+bash installer/install.sh --no-deps --no-start --user trinity
+systemctl enable trinity-core trinity-session NetworkManager unattended-upgrades
+systemctl disable getty@tty1
+systemctl set-default graphical.target
+echo trinity > /etc/hostname
+test -x /opt/trinity/current/bin/trinity-session
+grep -qx 'User=trinity' /etc/systemd/system/trinity-core.service

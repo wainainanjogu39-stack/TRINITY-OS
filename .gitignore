@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+build/
+dist/
+signing/
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+session.token
+node_modules/
+*.autosave
+test-report.txt
+*.log
+*.zip
+*.tar.gz
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# generated binaries: publish through GitHub Releases, not git
+/TRINITY-Setup.bat
+/kernel/trinity.img

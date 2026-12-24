@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:18px system-ui;background:#0e1b2e;color:#e8f4ff;display:grid;place-items:center;height:100vh}
+.c{width:260px}#d{background:#08111f;border-radius:10px;padding:14px;text-align:right;font-size:28px;min-height:40px;margin-bottom:8px;overflow:hidden}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{padding:14px;font-size:18px;border:0;border-radius:8px;background:#1b3050;color:#e8f4ff;cursor:pointer}
+button:hover{background:#27456f}button.o{background:#0b6b7a}button.e{background:#c9a24a;color:#111}</style>
+<div class=c><div id=d>0</div><div class=g id=g></div></div>
+<script>const k="7 8 9 / 4 5 6 * 1 2 3 - 0 . = +".split(" "),d=document.getElementById("d");let s="";
+k.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.className=x=="="?"e":"/*-+".includes(x)?"o":"";b.onclick=()=>p(x);g.appendChild(b)});
+const c=document.createElement("button");c.textContent="C";c.style.gridColumn="span 4";c.onclick=()=>{s="";d.textContent="0"};g.appendChild(c);
+function p(x){if(x=="="){try{if(!/^[\d+\-*/. ]+$/.test(s))throw 0;s=String(Function('"use strict";return ('+s+')')());d.textContent=s}catch(e){d.textContent="Error";s=""}}else{s+=x;d.textContent=s}}</script>

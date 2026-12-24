@@ -1,0 +1,66 @@
+/* Copyright (C) 2026 John Njuguna Wainaina and TRINITY OS contributors */
+/* SPDX-License-Identifier: GPL-3.0-only */
+// TRINITY original icon family: 24px stroke glyphs rendered on duotone gradient tiles.
+const G = {
+write:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+grid:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>',
+stage:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 12l3-3 2 2 3-4"/>',
+pdf:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 15h1.5a1.5 1.5 0 000-3H9v5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M12 14h2M8 17h2"/>',
+notes:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/>',
+tasks:'<path d="M5 6l2 2 3-3M5 14l2 2 3-3M13 7h7M13 15h7"/>',
+pixel:'<path d="M4 20c0-3 2-4 4-4 1 0 2 1 2 2 0 2-2 3-6 2z"/><path d="M9 15L19 4l2 2-10 11"/>',
+motion:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/>',
+media:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+d3:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>',
+code:'<path d="M9 7l-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/>',
+terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 16h5"/>',
+archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
+capture:'<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="3"/>',
+meet:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+cloud:'<path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A3.5 3.5 0 0117 18z"/>',
+backup:'<path d="M4 12a8 8 0 108-8 8 8 0 00-6 3"/><path d="M4 4v4h4M12 8v4l3 2"/>',
+store:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+game:'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3M15 11.5h.01M17 13.5h.01"/>',
+web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+sentinel:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+files:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+monitor:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+automation:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H12a3 3 0 013 3v.5M8.5 18H12a3 3 0 003-3v-.5"/>',
+workspaces:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" opacity=".6"/>',
+timemachine:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M3 12h2M19 12h2" />',
+legacy:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',
+wifi:'<path d="M3 9a14 14 0 0118 0M6 12.5a9.5 9.5 0 0112 0M9 16a5 5 0 016 0"/><circle cx="12" cy="19" r="1"/>',
+volume:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+battery:'<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M6 11v3M9 11v3"/>',
+bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+power:'<path d="M12 3v9M6.5 7a8 8 0 1011 0"/>',
+bluetooth:'<path d="M7 7l10 10-5 4V3l5 4L7 17"/>',
+moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',
+focus:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+music:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',
+video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z"/>',
+zip:'<path d="M6 3h8l4 4v14H6z"/><path d="M11 5h2M11 8h2M11 11h2M10 14h4v4h-4z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',up:'<path d="M5 15l7-7 7 7"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+};
+const GRAD = {write:['#2a7fff','#2ee6d6'],grid:['#12a36b','#2ee6d6'],stage:['#e0803a','#d4af5a'],pdf:['#d94452','#ff8a65'],mail:['#2a7fff','#6aa8ff'],calendar:['#e0506a','#ff9a8b'],notes:['#d4af5a','#f3d98a'],tasks:['#2ee6d6','#3ddc97'],pixel:['#9b5cf6','#ff6ec7'],motion:['#7a4cf5','#2a7fff'],media:['#e0506a','#9b5cf6'],d3:['#1fc7a4','#2a7fff'],code:['#223a63','#2a7fff'],terminal:['#0b1d36','#2a7fff'],archive:['#7a6a4a','#d4af5a'],capture:['#ff5c7a','#ffa07a'],meet:['#2a7fff','#2ee6d6'],cloud:['#4c9bff','#a0d4ff'],backup:['#1fc7a4','#2a7fff'],store:['#d4af5a','#ff8a65'],game:['#7a4cf5','#2ee6d6'],web:['#2a7fff','#2ee6d6'],sentinel:['#0b6b7a','#2ee6d6'],ai:['#7a4cf5','#2ee6d6'],files:['#d4af5a','#f0c96a'],settings:['#4a6a94','#8fb0d8'],monitor:['#12a36b','#2a7fff'],compass:['#2a7fff','#d4af5a'],automation:['#7a4cf5','#2a7fff'],workspaces:['#2a7fff','#9b5cf6'],timemachine:['#1fc7a4','#d4af5a'],legacy:['#7a6a4a','#d4af5a']};
+export function icon(name, cls = "ico") { return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${G[name] || G.file}</svg>`; }
+export function tile(name, size = 40) {
+  const g = GRAD[name] || ["#2a4a7a", "#4a7ab0"];
+  return `<span class="ti" style="width:${size}px;height:${size}px;background:linear-gradient(145deg,${g[0]},${g[1]})">${icon(name, "")}</span>`;
+}
+export const hasIcon = (n) => n in G;

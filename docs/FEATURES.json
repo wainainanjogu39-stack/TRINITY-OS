@@ -1,0 +1,160 @@
+{
+ "states": [
+  "not-started",
+  "implemented",
+  "unit-tested",
+  "emulator-tested",
+  "hardware-tested",
+  "security-reviewed",
+  "production-ready"
+ ],
+ "features": [
+  {
+   "id": "native-kernel-boot-bios",
+   "edition": "Native",
+   "name": "BIOS MBR boot to kernel",
+   "state": "emulator-tested",
+   "note": "QEMU self-test passed (user-supplied log, docs/evidence/qemu-boot-2026-12-22.txt). Not booted on hardware"
+  },
+  {
+   "id": "native-kernel-boot-uefi",
+   "edition": "Native",
+   "name": "UEFI boot, Secure Boot",
+   "state": "not-started",
+   "note": "Not started: needs OVMF + QEMU to verify; the compiler toolchain for PE/COFF exists but nothing here can boot-test it"
+  },
+  {
+   "id": "native-mm-sched-syscall",
+   "edition": "Native",
+   "name": "PMM/VMM, scheduler, ring 3, ELF, syscalls v1",
+   "state": "unit-tested",
+   "note": "508 host checks; not run in a VM"
+  },
+  {
+   "id": "native-vfs-writable-fs",
+   "edition": "Native",
+   "name": "TFS writable journaled filesystem + fsck",
+   "state": "unit-tested",
+   "note": "160 host checks incl. power-cut injection at every write and metadata fuzzing. NOT yet attached to a block driver or the kernel VFS; max file 70 KiB; no permissions/timestamps"
+  },
+  {
+   "id": "native-ipc-usb-nvme-gfx",
+   "edition": "Native",
+   "name": "IPC, USB, NVMe/AHCI/virtio, GPU",
+   "state": "not-started",
+   "note": ""
+  },
+  {
+   "id": "core-api-auth",
+   "edition": "Linux",
+   "name": "Session auth, Host guard, step-up admin confirmation",
+   "state": "unit-tested",
+   "note": "test_core, test_aimanager"
+  },
+  {
+   "id": "core-audit-chain",
+   "edition": "Linux",
+   "name": "Hash-chained audit log",
+   "state": "unit-tested",
+   "note": "test_hardening"
+  },
+  {
+   "id": "core-updates",
+   "edition": "Linux",
+   "name": "Signed updates, anti-rollback",
+   "state": "unit-tested",
+   "note": "Never run on a real install"
+  },
+  {
+   "id": "core-trial-boot-rollback",
+   "edition": "Linux",
+   "name": "Trial boot and automatic rollback",
+   "state": "unit-tested",
+   "note": "Logic tested with simulated slots; not with systemd"
+  },
+  {
+   "id": "core-vault-rotation",
+   "edition": "Linux",
+   "name": "Web vault rotation + recovery key",
+   "state": "unit-tested",
+   "note": "test_core, test_enterprise"
+  },
+  {
+   "id": "ai-system-manager",
+   "edition": "Linux",
+   "name": "Policy-controlled system manager",
+   "state": "unit-tested",
+   "note": "Rule-based; no local model runtime, no Driver Assistant, no Resource Optimizer tuning"
+  },
+  {
+   "id": "desktop-shell-apps",
+   "edition": "Linux",
+   "name": "Desktop and 33 apps",
+   "state": "emulator-tested",
+   "note": "Headless Chromium smoke test only"
+  },
+  {
+   "id": "installer-iso",
+   "edition": "Linux",
+   "name": "Installer and ISO",
+   "state": "implemented",
+   "note": "Never run on a real machine"
+  },
+  {
+   "id": "secure-boot-disk-encryption",
+   "edition": "Both",
+   "name": "Secure Boot, full-disk encryption (LUKS/installer), hardware keys",
+   "state": "not-started",
+   "note": "Not buildable or testable here (no UEFI firmware, TPM or cryptsetup). Private Space covers file-level encryption only"
+  },
+  {
+   "id": "enterprise-fleet",
+   "edition": "Both",
+   "name": "Enrollment, fleet API, remote support",
+   "state": "not-started",
+   "note": "Superseded by core-fleet for the parts that exist; SSO/MFA, MDM wipe, remote control are not built"
+  },
+  {
+   "id": "independent-security-review",
+   "edition": "Both",
+   "name": "Independent review and pen test",
+   "state": "not-started",
+   "note": ""
+  },
+  {
+   "id": "native-net-core",
+   "edition": "Native",
+   "name": "Ethernet/ARP/IPv4/ICMP/UDP core with default-deny policy",
+   "state": "unit-tested",
+   "note": "5.8k host checks incl. 200k-frame fuzz under ASan. No NIC driver, no TCP/IPv6/DHCP/DNS/sockets, never run on a wire"
+  },
+  {
+   "id": "core-private-space",
+   "edition": "Linux",
+   "name": "Private Space: envelope-encrypted file store with recovery key",
+   "state": "unit-tested",
+   "note": "Fernet from the cryptography library; protects files inside TRINITY, not full-disk encryption"
+  },
+  {
+   "id": "core-fleet",
+   "edition": "Linux",
+   "name": "Fleet: enrollment, signed profiles, patch rings, compliance, consent-based support",
+   "state": "unit-tested",
+   "note": "One-process simulation of manager+device; no identity provider/MFA, no remote control, TLS left to a reverse proxy"
+  },
+  {
+   "id": "app-permission-broker",
+   "edition": "Linux",
+   "name": "Sandboxed-iframe apps + server-side permission broker",
+   "state": "emulator-tested",
+   "note": "Pre-existing; first-party native apps are not sandboxed per permission"
+  },
+  {
+   "id": "ai-local-runtime",
+   "edition": "Linux",
+   "name": "Local AI model runtime with integrity checks",
+   "state": "not-started",
+   "note": "Existing assistant uses Ollama/cloud opt-in; no model integrity/resource-limit layer"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#0e1b2e;color:#e8f4ff;font:15px system-ui;display:flex;flex-direction:column;height:100vh}
+header{padding:10px;display:flex;gap:8px;background:#0a1628}input,textarea{background:#08111f;border:1px solid #1d3a5c;color:#e8f4ff;border-radius:6px;padding:8px;font:inherit}
+textarea{flex:1;margin:10px;resize:none}button{padding:8px 14px;border:0;border-radius:6px;background:#0b6b7a;color:#fff;cursor:pointer}#st{padding:0 12px 10px;opacity:.7}</style>
+<header><input id=n placeholder="entry name" value="today.txt"><button id=sv>Save</button><button id=ld>Load</button><select id=ls style="background:#08111f;color:#e8f4ff;border-radius:6px"></select></header>
+<textarea id=e placeholder="Dear journal..."></textarea><div id=st>Saved to this app's private folder (needs the files permission).</div>
+<script>const S=m=>st.textContent=m;async function refresh(){try{const r=await trinity.files.list();ls.innerHTML=r.files.map(f=>"<option>"+f+"</option>").join("")}catch(e){}}
+sv.onclick=async()=>{try{await trinity.files.write(n.value,e.value);S("Saved "+n.value);refresh()}catch(x){S("Denied: "+x.message)}};
+ld.onclick=async()=>{try{n.value=ls.value||n.value;e.value=(await trinity.files.read(n.value)).content;S("Loaded")}catch(x){S("Error: "+x.message)}};refresh()</script>

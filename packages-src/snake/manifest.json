@@ -1,0 +1,12 @@
+{
+ "id": "snake",
+ "name": "Snake",
+ "icon": "\ud83d\udc0d",
+ "version": "1.0.0",
+ "publisher": "TRINITY",
+ "description": "Classic arcade snake with a saved high score",
+ "category": "Games",
+ "permissions": [],
+ "entry": "index.html",
+ "rating": 4.6
+}

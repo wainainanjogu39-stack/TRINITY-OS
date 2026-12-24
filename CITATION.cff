@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use TRINITY OS, please cite it as below."
+title: "TRINITY OS"
+type: software
+authors:
+  - given-names: "John Njuguna"
+    family-names: "Wainaina"
+    email: "wainainanjogu39@gmail.com"
+license: GPL-3.0-only

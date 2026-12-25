@@ -1,5 +1,9 @@
 # TRINITY OS 1.0 "Aurora" — Explore • Create • Achieve
 
+![TRINITY OS desktop](docs/media/screenshots/02-desktop.png)
+
+[More screenshots](docs/media/screenshots/README.md)
+
 [Watch the 76-second tour](docs/media/trinity-os-tour.mp4)
 
 > **Experimental / Development Preview. Not production-ready.** Some components are incomplete or not validated on real
@@ -14,7 +18,7 @@ A Linux-based desktop operating system. **TRINITY Core** (services, security, st
 
 ## Project status
 Experimental. Not production-ready, not independently reviewed. Feature states: docs/FEATURES.json and docs/STATUS.md.
-The native kernel has booted in QEMU only, not on hardware. Licence: GPL-3.0-only (see LICENSE); paid support and custom work in COMMERCIAL.md. Contact: wainainanjogu39@gmail.com. No screenshots yet.
+The native kernel has booted in QEMU only, not on hardware. Licence: GPL-3.0-only (see LICENSE); paid support and custom work in COMMERCIAL.md. Contact: wainainanjogu39@gmail.com.
 Targets: Debian/Ubuntu x86-64 (desktop edition), Windows (desktop preview, untested), BIOS x86-64 VM (native kernel, QEMU only).
 
 Project: CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · GOVERNANCE.md · docs/ROADMAP.md ·

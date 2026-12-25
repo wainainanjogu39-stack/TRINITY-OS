@@ -2,7 +2,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 import { h, $, $$, api, fmt, state, APPS, on, emit, toast, ctxMenu, dlg, icon, tile, sw, openWith, esc, visible } from "./core.js";
 import { openWindow, wins, wm, switchDesk, tile as tileWins, snapKey, cycle, layout, moveToDesk } from "./wm.js";
-import "../apps/system.js"; import "../apps/security.js"; import "../apps/office.js"; import "../apps/pim.js"; import "../apps/web_ai.js"; import "../apps/creative.js"; import "../apps/data.js"; import "../apps/experiment.js"; import "../apps/admin.js"; import "../apps/publisher.js"; import "../apps/aimanager.js";
+import "../apps/system.js"; import "../apps/security.js"; import "../apps/office.js"; import "../apps/pim.js"; import "../apps/web_ai.js"; import "../apps/creative.js"; import "../apps/data.js"; import "../apps/experiment.js"; import "../apps/admin.js"; import "../apps/publisher.js"; import "../apps/aimanager.js"; import "../apps/scholar.js";
 
 const PIN = ["files", "web", "write", "grid", "notes", "terminal", "sentinel", "ai", "settings"];
 let installedApps = [];

@@ -4,10 +4,6 @@
 
 [More screenshots](docs/media/screenshots/README.md)
 
-![TRINITY OS desktop](docs/media/screenshots/02-desktop.png)
-
-[More screenshots](docs/media/screenshots/README.md)
-
 [Watch the 76-second tour](docs/media/trinity-os-tour.mp4)
 
 > **Experimental / Development Preview. Not production-ready.** Some components are incomplete or not validated on real
